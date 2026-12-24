@@ -7,6 +7,8 @@ OpenCode skills and references from `~/.config/opencode`, kept in git.
 - `references/<name>/` – references (currently `model-routing`)
 - `scripts/sync.sh`, `scripts/release.sh`, `VERSION`, `CHANGELOG.md`
 
+`skills/homelab-ops/references/FINDINGS.md` is intentionally kept local-only (git-ignored, excluded from sync) because this repo is public. SKILL.md still references it; it exists only in the live copy.
+
 Only `skills/` and `references/` are ever synced. Secrets, `opencode.json` and auth files are never touched.
 
 ## Sync

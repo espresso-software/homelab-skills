@@ -10,7 +10,7 @@ usage() { echo "usage: $0 <pull|install> [--dry-run] [--prune]" >&2; exit 2; }
 
 [ $# -ge 1 ] || usage
 cmd="$1"; shift
-flags=(-a --itemize-changes --exclude='.env' --exclude='*.key' --exclude='.vault_password' --exclude='.secret/')
+flags=(-a --itemize-changes --exclude='.env' --exclude='*.key' --exclude='.vault_password' --exclude='.secret/' --exclude='FINDINGS.md')
 for a in "$@"; do
   case "$a" in
     --dry-run) flags+=(--dry-run) ;;

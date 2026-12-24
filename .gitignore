@@ -7,3 +7,4 @@
 secrets/
 opencode.json*
 auth.json
+FINDINGS.md

@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
+### Removed
+- FINDINGS.md from the public repo (kept local-only).
+
 ## [0.1.0] - 2026-12-24
 
 ### Added
