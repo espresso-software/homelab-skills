@@ -1,0 +1,9 @@
+.env
+.env.*
+*.key
+*.pem
+.vault_password
+.secret/
+secrets/
+opencode.json*
+auth.json

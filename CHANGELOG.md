@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to this project are documented here.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-24
+
+### Added
+- Initial import of skill `homelab-ops` and the `model-routing` reference.
+- `scripts/sync.sh` and `scripts/release.sh`.
