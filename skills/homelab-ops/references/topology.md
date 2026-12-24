@@ -2,7 +2,7 @@
 
 Volatile facts (power state, versions, VM count) go stale, so re-check them with Proxmox `get_cluster_resources` or `hosts.yml`.
 
-Legend: **declared** = from `homelab-hosts` (H), `homelab-group-vars` (G), `homelab-host-vars` (V). **live** = Proxmox API. Guest IPs below are declared only; they were **not verified live** (no guest-agent IP check).
+Legend: **declared** = from `homelab-hosts` (H), `homelab-group-vars` (G), `homelab-host-vars` (V). **live** = Proxmox API. Guest IPs below are declared only; they were **not verified live** (Proxmox guest-agent lookup failed on all 11 VMs on 2026-12-24, see item 5 under Drift).
 
 ## Naming
 - Hosts: `<cluster>-<role><NN><kind>l`
@@ -24,8 +24,8 @@ API VIP is keepalived + HAProxy on **:6443**; HAProxy forwards to the managers o
 | deny-list proxies (not k3s) | legacy, still the default egress | deny-pxy02pl/03pl (Pi; Squid+HAProxy+keepalived) | Marked DECOMMISSIONING, yet `internet_proxy` for every host still points here. |
 
 Other hosts:
-- `media-box` and `developer` desktop (Fedora)
-- `visor-bastion`: the single Proxmox node (node name `bastion`), no HA, also hosts VM 100 `cloud-desk`
+- `media-box` and `developer` desktop (Fedora; the `developer` inventory host is VM 100 `cloud-desk`)
+- `visor-bastion`: the single Proxmox node (node name `bastion`), no HA, also hosts VM 100 `cloud-desk` (= inventory host `developer`)
 
 ### Declared addressing (H/G/V; guest IPs not verified live)
 | Cluster | VLAN | Node subnet / gw | API VIP | Nodes | Pod / svc CIDR | MetalLB unassigned / assigned |
@@ -36,7 +36,7 @@ Other hosts:
 | proxy | 24 | 10.24.0.0/15, 10.24.0.1 | 10.25.206.0:6443 | proxy-mgr01pl 10.25.206.1, no workers | 10.24.128.0/17, 10.25.0.0/17 | 10.25.127.0/24, 10.25.25.0/24 (**inside the service CIDR; drift**) |
 
 - Deny-list proxies: deny-pxy02pl 10.24.206.2, deny-pxy03pl 10.24.206.3, VLAN 24, keepalived VIP 10.24.206.0. Per role templates (unverified live), HAProxy forwards 80/443 → Squid 3128. Both hosts declare keepalived MASTER priority 100, unusual for a VIP pair.
-- `media-box` 10.206.206.208 (VLAN 1, 10.206.0.0/16, gw 10.206.0.1). `developer` desktop 10.32.206.206 (VLAN 32, 10.32.0.0/16, gw 10.32.0.1). `visor-bastion` 10.31.3.23 (vmbr0 10.31.0.0/16, gw 10.31.0.1; `restricted.yml`).
+- `media-box` 10.206.206.208 (VLAN 1, 10.206.0.0/16, gw 10.206.0.1). `developer` desktop = VM 100 `cloud-desk`, 10.32.206.206 (VLAN 32, 10.32.0.0/16, gw 10.32.0.1). `visor-bastion` 10.31.3.23 (hypervisors VLAN 31 per `hypervisors.yml` after homelab-group-vars PR #3, pending merge; was a copy/paste error of 26; vmbr0 10.31.0.0/16, gw 10.31.0.1; `restricted.yml`). In Proxmox the bastion's vmbr0 is untagged and not VLAN-aware.
 
 ### Live Proxmox (node `bastion`, online; 11 running QEMU VMs, no CTs)
 | VMID | Name | Tag | Size | Disk | VLAN |
@@ -45,15 +45,16 @@ Other hosts:
 | 2301–2303 | test-mgr01–03vl | beta;manager | 2c/4G | local-lvm 64G | 42 |
 | 2311, 2312 | test-wkr01vl, test-wkr02vl | beta;worker | 2c/8G | data 64G | 42 |
 | 2601–2603 | ansible-mgr01–03vl | ansible;manager | 2c/4G | data 64G | 26 |
-| 100 | cloud-desk | cloud-desk | 4c/8G, guest agent on | data 128G (+ detached unused `unused0` on data) | 32 |
+| 100 | cloud-desk (inventory host `developer`) | cloud-desk | 4c/8G, guest agent enabled but not running | data 128G (+ detached unused `unused0` on data) | 32 |
 
 - Storage: `data` LVM (non-thin) 832/953.9G = 87.2% (was ~94%); `local-lvm` thin 55%; `backups` dir 52.8%; `local` 6.4%.
 - `vmbr0` uplink `nic0`, not VLAN-aware per the API; guest tags in use 26, 32, 42, 420; `nic1` unused.
+- Guest IP lookup (2026-12-24): QEMU guest agent not configured on 2301–2303, 2311–2312, 2601–2603, 3113–3114; VM 100 has it enabled but the agent is not running. No cloud-init ipconfig is used, so guest IPs stay declared-only.
 - Game Pis and other physical hosts are not in Proxmox.
 
 ## Access
-- The workstation cannot SSH directly to homelab VMs. Route workstation-originated SSH, Ansible runs and `kubectl` access through `cloud-desk` (VM 100 on `visor-bastion`) using SSH ProxyJump; for example, `ssh -J devops@10.32.206.206 <user>@<target>` or `ProxyJump devops@10.32.206.206`.
-- `cloud-desk` is the single point of access and has no HA. Stopping or rebooting it, or `visor-bastion`, interrupts this access path.
+- The workstation cannot SSH directly to homelab VMs. Route workstation-originated SSH, Ansible runs and `kubectl` access through `cloud-desk` (VM 100 on `visor-bastion`, inventory host `developer`) using SSH ProxyJump; for example, `ssh -J devops@10.32.206.206 <user>@<target>` or `ProxyJump devops@10.32.206.206`.
+- `cloud-desk` and the `developer` desktop are the same machine (10.32.206.206, VLAN 32; user-confirmed). It is the single point of access and has no HA. Stopping or rebooting it, or `visor-bastion`, interrupts this access path.
 
 OS: k3s nodes run Ubuntu; proxy Pis run Ubuntu today and will move to Debian; desktops and media run Fedora.
 - Rocky is **legacy**. `homelab-ansible/rocky-pi-netcfg.yml`, the `rocky` user in `homelab-hosts/bootstrap.yml`, and the Rocky branches in `k3s-server` are leftovers, not the target. Don't extend them, and don't write new Rocky or `dnf` logic for Pis.
@@ -79,10 +80,11 @@ OS: k3s nodes run Ubuntu; proxy Pis run Ubuntu today and will move to Debian; de
 2. Game `/12` and test `/13` node subnets span several `network.md` zones; build/tools workers sit in 10.3.1.x, not their namesake ranges.
 3. `network.md` omits media 10.206/16, bastion automation/personal ranges, and the :16443 HAProxy hop.
 4. Deny ACL lists only 10.21.0.0/24 and 10.22.0.0/24 for test pods/svcs, not the /16s.
-5. `cloud-desk` is documented as 10.32.206.206 (the ProxyJump address), which inventory assigns to `developer`. Proxmox shows cloud-desk on VLAN 32 (matches 10.32/16), so they may share this address/identity. **Unverified**; needs a guest-agent IP check.
+5. Resolved 2026-12-24: `cloud-desk` (VM 100) and inventory host `developer` are the same machine at 10.32.206.206 on VLAN 32 (user confirmed). Guest IPs for all 11 VMs remain declared-only: the guest-agent lookup failed (not configured on 10 VMs; VM 100 agent enabled but not running) and no cloud-init ipconfig is used.
 6. ansible-k3s hosts/subnets are not in `network.md` Automation.
 7. The old wording "everything goes through the proxy" was overstated (see Egress).
 8. Proxy-cluster MetalLB pools sit inside its service CIDR (see table).
+9. Resolved (pending merge): `hypervisors.yml` VLAN 26 was a copy/paste error; corrected to 31 in homelab-group-vars PR #3 (https://github.com/espresso-software/homelab-group-vars/pull/3).
 
 ## Repos (`github.com/espresso-software`)
 - **Shared data (submodules everywhere):** `homelab-hosts` → `inventory/`, `homelab-group-vars` → `group_vars/`, `homelab-host-vars` → `host_vars/`.

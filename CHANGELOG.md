@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-24
+
+### Changed
+- Topology resolved cloud-desk==developer, hypervisors VLAN 31, guest IP lookup result.
+
 ## [0.1.1] - 2026-12-24
 
 ### Removed
