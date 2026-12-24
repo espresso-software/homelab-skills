@@ -3,7 +3,7 @@
 OpenCode skills and references from `~/.config/opencode`, kept in git.
 
 ## Layout
-- `skills/<id>/` – skills (homelab-ops)
+- `skills/<id>/` – skills (currently `homelab-ops`; self-written only)
 - `references/<name>/` – references (currently `model-routing`)
 - `scripts/sync.sh`, `scripts/release.sh`, `VERSION`, `CHANGELOG.md`
 

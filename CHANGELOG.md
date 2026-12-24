@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-24
+
+### Removed
+- Imported third-party skills; repo now contains only self-written skills.
+
 ## [0.1.2] - 2026-12-24
 
 ### Changed
