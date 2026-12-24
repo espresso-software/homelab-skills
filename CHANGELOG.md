@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-24
+
+### Added
+- Project `opencode.json` (skills, references, instructions, permissions) and `/sync-dry`, `/release-check` commands in `.opencode/commands/`.
+
+### Changed
+- `.gitignore` no longer ignores `opencode.json`/`.opencode/`; auth, env, keys and secrets stay ignored.
+- Expanded `AGENTS.md` (public-repo rules, release flow, git rules) and README.
+
 ## [0.1.3] - 2026-12-24
 
 ### Removed

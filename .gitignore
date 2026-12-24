@@ -5,6 +5,10 @@
 .vault_password
 .secret/
 secrets/
-opencode.json*
+/opencode.json.*
+/.opencode/opencode.json.*
 auth.json
 FINDINGS.md
+.opencode/node_modules/
+.opencode/package*.json
+.opencode/bun.lock*

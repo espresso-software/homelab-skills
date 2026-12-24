@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "skills": ["./skills"],
+  "references": {
+    "model-routing": {
+      "path": "./references/model-routing",
+      "description": "Model tiers, prices and per-role defaults. Read before delegating so each subagent gets the most cost-effective model"
+    }
+  },
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+
+    { "action": "shell", "resource": "git commit *", "effect": "ask" },
+    { "action": "shell", "resource": "git tag *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "git rebase *", "effect": "ask" },
+    { "action": "shell", "resource": "git reset *", "effect": "ask" },
+    { "action": "shell", "resource": "scripts/sync.sh *", "effect": "ask" },
+    { "action": "shell", "resource": "scripts/release.sh *", "effect": "ask" },
+    { "action": "shell", "resource": "gh *", "effect": "ask" },
+
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "scripts/sync.sh * --dry-run", "effect": "allow" },
+    { "action": "shell", "resource": "gh * view *", "effect": "allow" },
+    { "action": "shell", "resource": "gh * list *", "effect": "allow" },
+
+    { "action": "read", "resource": "~/.config/opencode/secrets/*", "effect": "deny" },
+    { "action": "read", "resource": "~/.config/opencode/opencode.json*", "effect": "deny" },
+    { "action": "read", "resource": "*/auth.json", "effect": "deny" },
+    { "action": "read", "resource": "~/vault", "effect": "deny" },
+    { "action": "read", "resource": "*.vault_password", "effect": "deny" },
+    { "action": "edit", "resource": "~/.config/opencode/secrets/*", "effect": "deny" },
+    { "action": "edit", "resource": "~/.config/opencode/opencode.json*", "effect": "deny" },
+    { "action": "edit", "resource": "*/auth.json", "effect": "deny" },
+    { "action": "edit", "resource": "~/vault", "effect": "deny" },
+    { "action": "shell", "resource": "*.config/opencode/secrets*", "effect": "deny" },
+    { "action": "shell", "resource": "*~/vault*", "effect": "deny" },
+    { "action": "shell", "resource": "*.vault_password*", "effect": "deny" }
+  ]
+}

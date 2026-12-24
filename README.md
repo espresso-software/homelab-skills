@@ -21,3 +21,8 @@ Without `--prune` nothing is deleted. Only the dirs in the `ALLOW` list are sync
 ## Versioning
 SemVer, tags `vX.Y.Z`. Skill/reference content changes: minor (new content) or patch (fixes). Breaking layout changes: major.
 Release: add notes under `[Unreleased]` in CHANGELOG.md, run `scripts/release.sh <major|minor|patch>`, review, then run the printed git commands.
+
+## Working on this repo with OpenCode
+The project `opencode.json` registers `./skills` (so the repo copy of `homelab-ops` loads here and overrides the live one), the `model-routing` reference, `AGENTS.md` as instructions, and permissions: git status/diff/log and `sync.sh --dry-run` are allowed; commit, tag, push, non-dry-run sync, `release.sh` and `gh` ask first; secrets, global `opencode.json`, `auth.json` and vault files are denied. Project commands in `.opencode/commands/`:
+- `/sync-dry` – dry-run `sync.sh pull` and summarise.
+- `/release-check <major|minor|patch>` – check CHANGELOG, VERSION and scan the diff for secrets before releasing.
