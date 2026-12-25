@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+### Added
+- Skill `ansible-authoring`: rules, new-role and review checklists, per-repo conventions, best practices with sources, and copy-paste skeletons for Ansible in the espresso-software repos.
+
 ## [0.1.4] - 2026-12-24
 
 ### Added
