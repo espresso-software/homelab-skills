@@ -3,7 +3,7 @@
 OpenCode skills and references from `~/.config/opencode`, kept in git.
 
 ## Layout
-- `skills/<id>/` – skills (currently `homelab-ops`, `ansible-authoring`; self-written only)
+- `skills/<id>/` – skills (`homelab-ops`, `ansible-authoring`, `pr-comment-resolution`; self-written only)
 - `references/<name>/` – references (currently `model-routing`)
 - `scripts/sync.sh`, `scripts/release.sh`, `VERSION`, `CHANGELOG.md`
 

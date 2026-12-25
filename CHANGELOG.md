@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
+### Added
+- Skill `pr-comment-resolution`: validate human and automated PR feedback, fix substantiated causes in code, test, and rerun the relevant review/scanner on the changed revision where feasible; require explicit human approval before each GitHub comment reply or review-thread resolution.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

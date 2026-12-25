@@ -4,7 +4,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LIVE="${OPENCODE_DIR:-$HOME/.config/opencode}"
 # Explicit allowlist (relative to both roots). Nothing else is synced.
-ALLOW=(skills/homelab-ops skills/ansible-authoring references/model-routing)
+ALLOW=(skills/homelab-ops skills/ansible-authoring skills/pr-comment-resolution references/model-routing)
 
 usage() { echo "usage: $0 <pull|install> [--dry-run] [--prune]" >&2; exit 2; }
 
